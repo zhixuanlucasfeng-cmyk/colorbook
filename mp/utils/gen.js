@@ -3,6 +3,7 @@
 // white-balanced, then quantized to `colors` colors with weighted k-means in Lab space.
 
 export function generate(rgba, w, h, { f = 1, colors = 24, wb = true, seed = 1 } = {}) {
+  if (!Number.isInteger(f) || f < 1) throw new RangeError('f must be a positive integer');
   const n = w * h, cell = new Float64Array(n * 3);
   for (let y = 0; y < h * f; y++) for (let x = 0; x < w * f; x++) {
     const s = (y * w * f + x) * 4, c = (((y / f) | 0) * w + ((x / f) | 0)) * 3;
